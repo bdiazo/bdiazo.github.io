@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulnes Tours · Walking Tour Santiago Centro</title>
+  <meta name="description" content="Tour guiado por el centro histórico de Santiago de Chile. Cada sábado." />
+
+  <style>
+    :root {
+      --color-bg: #F8FBFD;
+      --color-bg-alt: #ECF4FB;
+      --color-primary: #4A90C2;
+      --color-primary-dark: #2E6FA0;
+      --color-secondary: #87BCE0;
+      --color-accent: #1E5380;
+      --color-text: #1F3A52;
+      --color-text-soft: #5A7088;
+      --color-white: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(31, 58, 82, 0.08);
+      --shadow-md: 0 8px 24px rgba(31, 58, 82, 0.12);
+      --shadow-lg: 0 16px 48px rgba(31, 58, 82, 0.18);
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+
+    a { color: var(--color-primary); text-decoration: none; }
+    a:hover { color: var(--color-primary-dark); }
+
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 96px 0; }
+    .section-alt { background: var(--color-bg-alt); }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--color-text-soft);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 56px;
+    }
+
+    /* ============ NAV ============ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 251, 253, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(31, 58, 82, 0.06);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--color-text);
+    }
+    .logo-mark {
+      height: 64px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      mix-blend-mode: multiply;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--color-text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--color-primary); }
+    .lang-toggle {
+      display: flex;
+      gap: 4px;
+      background: var(--color-bg-alt);
+      border-radius: 99px;
+      padding: 4px;
+      margin-left: 8px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s;
+    }
+    .lang-toggle button svg {
+      display: block;
+      border-radius: 2px;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+    }
+    .lang-toggle button.active {
+      background: var(--color-white);
+      box-shadow: var(--shadow-sm);
+    }
+    .lang-toggle button.active svg { opacity: 1; }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: var(--color-text);
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-white);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(46, 111, 160, 0.6), rgba(30, 83, 128, 0.45)),
+        url('fotos/hero.jpg') center/cover;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 16px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .hero h1 {
+      color: var(--color-white);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .hero p {
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      margin-bottom: 36px;
+      opacity: 0.95;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      font-size: 0.95rem;
+    }
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      border: 0;
+      font-family: inherit;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-white);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      color: var(--color-white);
+    }
+    .btn-secondary {
+      background: var(--color-white);
+      color: var(--color-text);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--color-white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      color: var(--color-white);
+    }
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ============ ABOUT ============ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-text h2 { font-size: 2.25rem; margin-bottom: 20px; }
+    .about-text p { color: var(--color-text-soft); margin-bottom: 16px; font-size: 1.05rem; }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .feature {
+      background: var(--color-bg-alt);
+      padding: 20px;
+      border-radius: var(--radius);
+      border-left: 3px solid var(--color-primary);
+    }
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    .feature-desc { font-size: 0.85rem; color: var(--color-text-soft); }
+    .about-img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/5;
+      background: url('fotos/nosotros.jpg') center/cover;
+    }
+
+    /* ============ TOUR STOPS ============ */
+    .stops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .stop-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .stop-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .stop-img {
+      aspect-ratio: 16/10;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .stop-img.empty {
+      background:
+        linear-gradient(135deg, rgba(74, 144, 194, 0.08), rgba(135, 188, 224, 0.18)),
+        var(--color-bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stop-img.empty::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1.5px dashed rgba(74, 144, 194, 0.25);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .stop-img.empty .empty-icon {
+      color: var(--color-primary);
+      opacity: 0.4;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2.2rem;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+    .stop-num {
+      position: absolute;
+      top: 16px; left: 16px;
+      width: 40px; height: 40px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-md);
+    }
+    .stop-body { padding: 24px; flex: 1; }
+    .stop-body h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .stop-body p { color: var(--color-text-soft); font-size: 0.95rem; }
+
+    /* ============ MAP ============ */
+    .map-layout {
+      display: block;
+    }
+    .map-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(31,58,82,0.08);
+      background: var(--color-white);
+      margin-bottom: 28px;
+    }
+    .map-image-wrapper img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .map-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .route-legend {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .route-legend li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--color-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-left: 3px solid var(--color-primary);
+    }
+    .route-legend li:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .legend-num {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .legend-text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--color-text);
+      margin-bottom: 1px;
+      line-height: 1.2;
+    }
+    .legend-text span {
+      font-size: 0.78rem;
+      color: var(--color-text-soft);
+      line-height: 1.3;
+    }
+
+    /* ============ SIGNUP ============ */
+    .signup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .signup-info { padding-right: 16px; }
+    .signup-info h2 { font-size: 2.25rem; margin-bottom: 16px; }
+    .signup-info p { color: var(--color-text-soft); margin-bottom: 28px; }
+    .price-card {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-white);
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .price-card .label { font-size: 0.85rem; opacity: 0.9; letter-spacing: 0.1em; text-transform: uppercase; }
+    .price-card .amount { font-family: 'Times New Roman', Times, serif; font-size: 2.5rem; font-weight: 800; margin: 6px 0; }
+    .price-card .per { font-size: 0.9rem; opacity: 0.9; }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 0.97rem;
+      color: var(--color-text);
+    }
+    .info-list .icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--color-bg-alt);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .signup-form {
+      background: var(--color-white);
+      padding: 36px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--color-text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid rgba(31,58,82,0.15);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: 0;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(74, 144, 194, 0.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--color-text-soft);
+      margin-top: -6px;
+      margin-bottom: 18px;
+    }
+    .form-success {
+      display: none;
+      padding: 16px;
+      background: #E8F4EA;
+      color: #2D6A35;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .form-success.show { display: block; }
+
+    /* ============ REVIEWS ============ */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .review {
+      background: var(--color-white);
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .review-stars { color: var(--color-secondary); font-size: 1.1rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .review-text { color: var(--color-text); font-size: 0.97rem; margin-bottom: 20px; flex: 1; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--color-bg-alt);
+      display: grid;
+      place-items: center;
+      color: var(--color-primary);
+      font-weight: 700;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .author-name { font-weight: 600; font-size: 0.95rem; }
+    .author-meta { font-size: 0.82rem; color: var(--color-text-soft); }
+
+    /* ============ CONTACT ============ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .contact-card {
+      background: var(--color-white);
+      padding: 32px 24px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .contact-icon {
+      width: 56px; height: 56px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--color-white);
+      font-size: 1.5rem;
+    }
+    .contact-card h4 { font-family: 'Times New Roman', Times, serif; font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .contact-card p { color: var(--color-text-soft); font-size: 0.92rem; }
+    .contact-card a { display: block; margin-top: 4px; }
+
+    /* ============ FAQ ============ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .faq-item[open] { box-shadow: var(--shadow-md); }
+    .faq-item summary {
+      padding: 20px 24px;
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--color-text);
+      transition: color 0.2s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--color-primary); }
+    .faq-item summary::after {
+      content: '+';
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.8rem;
+      color: var(--color-primary);
+      transition: transform 0.25s;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item-body {
+      padding: 0 24px 22px;
+      color: var(--color-text-soft);
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+
+    /* ============ WHATSAPP FLOAT ============ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--color-white);
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      transition: transform 0.25s, box-shadow 0.25s;
+      animation: whatsappPulse 2.4s ease-in-out infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      color: var(--color-white);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+    }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+    @keyframes whatsappPulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45), 0 0 0 12px rgba(37, 211, 102, 0); }
+    }
+
+    /* ============ BULNES SECTION ============ */
+    .bulnes {
+      background:
+        radial-gradient(ellipse at top, rgba(135, 188, 224, 0.18), transparent 60%),
+        var(--color-bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .bulnes-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+    .bulnes-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .bulnes h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 28px;
+    }
+    .bulnes-portrait {
+      width: 160px; height: 160px;
+      margin: 0 auto 24px;
+      position: relative;
+      filter: drop-shadow(0 8px 24px rgba(46, 111, 160, 0.25));
+    }
+    .bulnes-portrait::before {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 2px dashed rgba(74, 144, 194, 0.3);
+    }
+    .bulnes-portrait img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      border: 4px solid var(--color-white);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .bulnes-portrait svg { width: 100%; height: 100%; display: block; }
+    .bulnes-years {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.05rem;
+      color: var(--color-text-soft);
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .bulnes-prose p {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--color-text);
+      margin-bottom: 20px;
+    }
+    .bulnes-prose .highlight {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+    .bulnes-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin: 40px 0 32px;
+    }
+    .fact {
+      background: var(--color-white);
+      padding: 20px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-primary);
+    }
+    .fact-year {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+    .fact-desc {
+      font-size: 0.85rem;
+      color: var(--color-text-soft);
+      line-height: 1.4;
+    }
+    .bulnes-quote {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--color-text);
+      max-width: 600px;
+      margin: 36px auto 0;
+      padding: 24px;
+      border-top: 1px solid rgba(31, 58, 82, 0.15);
+      border-bottom: 1px solid rgba(31, 58, 82, 0.15);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--color-text);
+      color: rgba(255,255,255,0.85);
+      padding: 48px 0 28px;
+      text-align: center;
+    }
+    footer .logo { color: var(--color-white); justify-content: center; margin-bottom: 14px; }
+    footer p { font-size: 0.88rem; opacity: 0.7; }
+    footer .social { margin: 18px 0; display: flex; gap: 14px; justify-content: center; }
+    footer .social a {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--color-white);
+      transition: background 0.2s;
+    }
+    footer .social a:hover { background: var(--color-primary); }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 880px) {
+      .section { padding: 64px 0; }
+      .nav-links {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--color-bg);
+        flex-direction: column;
+        padding: 24px;
+        gap: 20px;
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: block; }
+      .about-grid, .signup-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-img { aspect-ratio: 4/3; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-meta { gap: 16px; }
+      #map { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="Bulnes Tours">
+        <img class="logo-mark" src="fotos/logo.jpg" alt="Bulnes Tours" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
+        <li><a href="#recorrido" data-i18n="nav.tour">El Recorrido</a></li>
+        <li><a href="#mapa" data-i18n="nav.map">Mapa</a></li>
+        <li><a href="#bulnes" data-i18n="nav.bulnes">Bulnes</a></li>
+        <li><a href="#resenas" data-i18n="nav.reviews">Reseñas</a></li>
+        <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+        <li>
+          <div class="lang-toggle">
+            <button data-lang="es" class="active" aria-label="Español">
+              <svg viewBox="0 0 30 20" width="22" height="15" aria-hidden="true">
+                <rect width="30" height="20" fill="#AA151B"/>
+                <rect y="5" width="30" height="10" fill="#F1BF00"/>
+              </svg>
+            </button>
+            <button data-lang="en" aria-label="English">
+              <svg viewBox="0 0 30 20" width="22" height="15" aria-hidden="true">
+                <rect width="30" height="20" fill="#012169"/>
+                <path d="M0,0 L30,20 M30,0 L0,20" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M0,0 L30,20" stroke="#C8102E" stroke-width="1.6" clip-path="polygon(0 0, 50% 50%, 100% 100%, 0 100%)"/>
+                <path d="M30,0 L0,20" stroke="#C8102E" stroke-width="1.6" clip-path="polygon(0 0, 50% 50%, 100% 0, 0 100%)"/>
+                <rect x="12.5" width="5" height="20" fill="#FFFFFF"/>
+                <rect y="7.5" width="30" height="5" fill="#FFFFFF"/>
+                <rect x="13.75" width="2.5" height="20" fill="#C8102E"/>
+                <rect y="8.75" width="30" height="2.5" fill="#C8102E"/>
+              </svg>
+            </button>
+          </div>
+        </li>
+        <li><a href="#inscripcion" class="btn btn-primary" style="padding:10px 22px;font-size:0.9rem;" data-i18n="nav.book">Reservar</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-eyebrow" data-i18n="hero.eyebrow">Walking Tour · Cada Sábado</span>
+      <h1 data-i18n="hero.title">Descubre el corazón histórico de Santiago</h1>
+      <p data-i18n="hero.subtitle">Un recorrido a pie por los edificios y rincones que cuentan la historia de Chile. De La Moneda al Cerro Santa Lucía.</p>
+      <div class="hero-meta">
+        <span>🕐 <span data-i18n="hero.duration">3 horas</span></span>
+        <span>📍 <span data-i18n="hero.stops">7 paradas históricas</span></span>
+        <span>🗣️ <span data-i18n="hero.bilingual">Español / English</span></span>
+      </div>
+      <div class="btn-group">
+        <a href="#inscripcion" class="btn btn-primary" data-i18n="hero.cta1">Reservar mi lugar</a>
+        <a href="#recorrido" class="btn btn-outline" data-i18n="hero.cta2">Ver el recorrido</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 data-i18n="about.title">Pasión por contar Santiago</h2>
+          <p data-i18n="about.p1">Somos un grupo de chilenos apasionados por la historia, la arquitectura y las historias detrás de cada esquina de nuestra ciudad.</p>
+          <p data-i18n="about.p2">Creemos que el centro de Santiago tiene un valor patrimonial enorme que muchas veces pasa desapercibido. Por eso creamos este tour: para mostrar de una manera entretenida y cercana cómo se construyó el Chile moderno.</p>
+          <div class="about-features">
+            <div class="feature">
+              <div class="feature-title" data-i18n="about.f1.title">Grupos reducidos</div>
+              <div class="feature-desc" data-i18n="about.f1.desc">Máximo 12 personas por tour para una experiencia cercana.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title" data-i18n="about.f2.title">Guías locales</div>
+              <div class="feature-desc" data-i18n="about.f2.desc">Santiaguinos que conocen y aman su ciudad.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title" data-i18n="about.f3.title">Bilingüe</div>
+              <div class="feature-desc" data-i18n="about.f3.desc">Tours en español e inglés para todo público.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title" data-i18n="about.f4.title">Historias reales</div>
+              <div class="feature-desc" data-i18n="about.f4.desc">Datos curiosos que no encuentras en una guía turística.</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-img" role="img" aria-label="Santiago Centro"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOUR STOPS ============ -->
+  <section class="section section-alt" id="recorrido">
+    <div class="container">
+      <h2 class="section-title" data-i18n="stops.title">El Recorrido</h2>
+      <p class="section-subtitle" data-i18n="stops.subtitle">7 paradas que cuentan la historia política, económica, judicial y religiosa de Chile.</p>
+
+      <div class="stops-grid">
+
+        <div class="stop-card">
+          <div class="stop-img" style="background-image:url('fotos/01-la-moneda.jpg')">
+            <div class="stop-num">1</div>
+          </div>
+          <div class="stop-body">
+            <h3 data-i18n="stops.s1.title">La Moneda</h3>
+            <p data-i18n="stops.s1.desc">El palacio presidencial. Donde antiguamente se acuñaban monedas para el Imperio Español y hoy late el poder ejecutivo de Chile.</p>
+          </div>
+        </div>
+
+        <div class="stop-card">
+          <div class="stop-img" style="background-image:url('fotos/02-bolsa-comercio.jpg')">
+            <div class="stop-num">2</div>
+          </div>
+          <div class="stop-body">
+            <h3 data-i18n="stops.s2.title">Bolsa de Comercio · Calle Nueva York</h3>
+            <p data-i18n="stops.s2.desc">El "Wall Street" chileno. Arquitectura europea, la era del salitre y el reloj que recuerda que "time is money".</p>
+          </div>
+        </div>
+
+        <div class="stop-card">
+          <div class="stop-img" style="background-image:url('fotos/03-corte-suprema.jpg')">
+            <div class="stop-num">3</div>
+          </div>
+          <div class="stop-body">
+            <h3 data-i18n="stops.s3.title">Corte Suprema</h3>
+            <p data-i18n="stops.s3.desc">El corazón judicial de Chile. Una estatua de la justicia única: con los ojos abiertos.</p>
+          </div>
+        </div>
+
+        <div class="stop-card">
+          <div class="stop-img" style="background-image:url('fotos/04-catedral.jpg')">
+            <div class="stop-num">4</div>
+          </div>
+          <div class="stop-body">
+            <h3 data-i18n="stops.s4.title">Catedral de Santiago</h3>
+            <p data-i18n="stops.s4.desc">El templo más importante del país. Siglos de historia religiosa y arquitectura colonial.</p>
+          </div>
+        </div>
+
+        <div class="stop-card">
+          <div class="stop-img" style="background-image:url('fotos/05-plaza-armas.jpg')">
+            <div class="stop-num">5</div>
+          </div>
+          <div class="stop-body">
+            <h3 data-i18n="stops.s5.title">Plaza de Armas</h3>
+            <p data-i18n="stops.s5.desc">El kilómetro cero de Santiago. Punto de encuentro desde la fundación de la ciudad en 1541.</p>
+          </div>
+        </div>
+
+        <div class="stop-card">
+          <div class="stop-img" style="background-image:url('fotos/06-paseo-phillips.jpg')">
+            <div class="stop-num">6</div>
+          </div>
+          <div class="stop-body">
+            <h3 data-i18n="stops.s6.title">Paseo Phillips</h3>
+            <p data-i18n="stops.s6.desc">Una calle peatonal con encanto, ideal para descansar y disfrutar la atmósfera del centro.</p>
+          </div>
+        </div>
+
+        <div class="stop-card">
+          <div class="stop-img" style="background-image:url('fotos/07-cerro-santa-lucia.jpg')">
+            <div class="stop-num">7</div>
+          </div>
+          <div class="stop-body">
+            <h3 data-i18n="stops.s7.title">Cerro Santa Lucía</h3>
+            <p data-i18n="stops.s7.desc">El cierre perfecto. Donde se fundó Santiago, con vista panorámica de la cordillera y la ciudad.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section class="section" id="mapa">
+    <div class="container">
+      <h2 class="section-title" data-i18n="map.title">El Recorrido en el Mapa</h2>
+      <p class="section-subtitle" data-i18n="map.subtitle">Las 7 paradas conectadas en un trazado de aproximadamente 3 km por el centro histórico.</p>
+      <div class="map-layout">
+        <div class="map-image-wrapper">
+          <img src="fotos/mapa-base.png" alt="Mapa del centro de Santiago" />
+          <svg class="map-overlay" viewBox="0 0 1000 645" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-label="Recorrido del tour">
+            <path d="M 155,525 L 155,560 L 335,565 L 335,478 L 320,400 L 270,330 L 220,275 L 185,225 L 270,200 L 340,180 L 340,160 L 400,130 L 440,120 L 470,110 L 550,180 L 660,260 L 720,300 L 765,325"
+                  fill="none" stroke="white" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+            <path d="M 155,525 L 155,560 L 335,565 L 335,478 L 320,400 L 270,330 L 220,275 L 185,225 L 270,200 L 340,180 L 340,160 L 400,130 L 440,120 L 470,110 L 550,180 L 660,260 L 720,300 L 765,325"
+                  fill="none" stroke="#4A90C2" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+
+            <g font-family="Times New Roman, Times, serif" font-weight="700" font-size="14" fill="white">
+              <circle cx="155" cy="525" r="14" fill="#4A90C2" stroke="white" stroke-width="3"/>
+              <text x="155" y="530" text-anchor="middle">1</text>
+
+              <circle cx="335" cy="478" r="14" fill="#4A90C2" stroke="white" stroke-width="3"/>
+              <text x="335" y="483" text-anchor="middle">2</text>
+
+              <circle cx="185" cy="225" r="14" fill="#4A90C2" stroke="white" stroke-width="3"/>
+              <text x="185" y="230" text-anchor="middle">3</text>
+
+              <circle cx="340" cy="180" r="14" fill="#4A90C2" stroke="white" stroke-width="3"/>
+              <text x="340" y="185" text-anchor="middle">4</text>
+
+              <circle cx="400" cy="130" r="14" fill="#4A90C2" stroke="white" stroke-width="3"/>
+              <text x="400" y="135" text-anchor="middle">5</text>
+
+              <circle cx="470" cy="110" r="14" fill="#4A90C2" stroke="white" stroke-width="3"/>
+              <text x="470" y="115" text-anchor="middle">6</text>
+
+              <circle cx="765" cy="325" r="14" fill="#4A90C2" stroke="white" stroke-width="3"/>
+              <text x="765" y="330" text-anchor="middle">7</text>
+            </g>
+          </svg>
+        </div>
+
+        <ol class="route-legend">
+          <li>
+            <span class="legend-num">1</span>
+            <div class="legend-text">
+              <strong data-i18n="legend.s1.title">La Moneda</strong>
+              <span data-i18n="legend.s1.desc">Palacio presidencial · Inicio del tour</span>
+            </div>
+          </li>
+          <li>
+            <span class="legend-num">2</span>
+            <div class="legend-text">
+              <strong data-i18n="legend.s2.title">Bolsa de Comercio</strong>
+              <span data-i18n="legend.s2.desc">Wall Street chileno · Calle Nueva York</span>
+            </div>
+          </li>
+          <li>
+            <span class="legend-num">3</span>
+            <div class="legend-text">
+              <strong data-i18n="legend.s3.title">Corte Suprema</strong>
+              <span data-i18n="legend.s3.desc">Plaza Montt-Varas · Sistema judicial</span>
+            </div>
+          </li>
+          <li>
+            <span class="legend-num">4</span>
+            <div class="legend-text">
+              <strong data-i18n="legend.s4.title">Catedral de Santiago</strong>
+              <span data-i18n="legend.s4.desc">Templo histórico colonial</span>
+            </div>
+          </li>
+          <li>
+            <span class="legend-num">5</span>
+            <div class="legend-text">
+              <strong data-i18n="legend.s5.title">Plaza de Armas</strong>
+              <span data-i18n="legend.s5.desc">Kilómetro cero de la ciudad</span>
+            </div>
+          </li>
+          <li>
+            <span class="legend-num">6</span>
+            <div class="legend-text">
+              <strong data-i18n="legend.s6.title">Paseo Phillips</strong>
+              <span data-i18n="legend.s6.desc">Calle peatonal con encanto</span>
+            </div>
+          </li>
+          <li>
+            <span class="legend-num">7</span>
+            <div class="legend-text">
+              <strong data-i18n="legend.s7.title">Cerro Santa Lucía</strong>
+              <span data-i18n="legend.s7.desc">Cierre del tour · Vista panorámica</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIGNUP ============ -->
+  <section class="section section-alt" id="inscripcion">
+    <div class="container">
+      <div class="signup-grid">
+        <div class="signup-info">
+          <h2 data-i18n="signup.title">Reserva tu lugar</h2>
+          <p data-i18n="signup.subtitle">Hacemos un único tour por semana, todos los sábados. Cupos limitados.</p>
+
+          <div class="price-card">
+            <div class="label" data-i18n="signup.price.label">Precio por persona</div>
+            <div class="amount">$25.000 <span style="font-size:1rem;opacity:0.85;">CLP</span></div>
+            <div class="per" data-i18n="signup.price.per">≈ USD $27 · Incluye guía completa de 3 horas</div>
+          </div>
+
+          <ul class="info-list">
+            <li><span class="icon">📅</span><span><strong data-i18n="signup.day">Sábados</strong> · <span data-i18n="signup.time">10:00 hrs</span></span></li>
+            <li><span class="icon">📍</span><span data-i18n="signup.meet">Punto de encuentro: Plaza de la Ciudadanía (frente a La Moneda)</span></li>
+            <li><span class="icon">⏱️</span><span data-i18n="signup.duration">Duración: 3 horas aprox.</span></li>
+            <li><span class="icon">👥</span><span data-i18n="signup.group">Grupos de máx. 12 personas</span></li>
+          </ul>
+        </div>
+
+        <form class="signup-form" id="signupForm">
+          <div class="form-success" id="formSuccess" data-i18n="form.success">¡Inscripción enviada! Te contactaremos pronto para confirmar.</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName" data-i18n="form.firstName">Nombre</label>
+              <input type="text" id="firstName" name="firstName" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName" data-i18n="form.lastName">Apellido</label>
+              <input type="text" id="lastName" name="lastName" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email" data-i18n="form.email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone" data-i18n="form.phone">Teléfono / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="+56 9 ..." />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date" data-i18n="form.date">Sábado preferido</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="people" data-i18n="form.people">N° de personas</label>
+              <select id="people" name="people" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6+">6+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-note" id="dateNote" data-i18n="form.dateNote">Solo realizamos tours los sábados.</div>
+
+          <div class="form-group">
+            <label for="lang" data-i18n="form.lang">Idioma del tour</label>
+            <select id="lang" name="lang">
+              <option value="Español">Español</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" data-i18n="form.message">Mensaje (opcional)</label>
+            <textarea id="message" name="message" placeholder="¿Algo que debamos saber?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="form.submit">Enviar inscripción</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section" id="resenas">
+    <div class="container">
+      <h2 class="section-title" data-i18n="reviews.title">Lo que dicen nuestros visitantes</h2>
+      <p class="section-subtitle" data-i18n="reviews.subtitle">Experiencias reales de personas que recorrieron Santiago con nosotros.</p>
+
+      <div class="reviews-grid">
+        <div class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" data-i18n="reviews.r1.text">"Una experiencia increíble. Aprendí más en 3 horas que en años viviendo en Santiago. El guía sabía muchísimo y las historias estaban llenas de datos curiosos."</p>
+          <div class="review-author">
+            <div class="avatar">MJ</div>
+            <div>
+              <div class="author-name">María José</div>
+              <div class="author-meta" data-i18n="reviews.r1.meta">Santiago, Chile</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" data-i18n="reviews.r2.text">"Best walking tour we did in South America. Our guide brought the buildings to life with stories about the salitre era and Chilean independence. Highly recommend!"</p>
+          <div class="review-author">
+            <div class="avatar">JT</div>
+            <div>
+              <div class="author-name">James Thompson</div>
+              <div class="author-meta">London, UK</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" data-i18n="reviews.r3.text">"Lo recomiendo 100%. Vine de Argentina con amigos y fue lo mejor del viaje. Te llevan por lugares que solo nunca habríamos visitado. Excelente relación precio-calidad."</p>
+          <div class="review-author">
+            <div class="avatar">SR</div>
+            <div>
+              <div class="author-name">Sofía Ramos</div>
+              <div class="author-meta" data-i18n="reviews.r3.meta">Buenos Aires, Argentina</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" data-i18n="reviews.r4.text">"Perfect for international students! I just moved to Santiago for an exchange and this tour helped me understand the city's history and feel at home. Friendly guides."</p>
+          <div class="review-author">
+            <div class="avatar">AK</div>
+            <div>
+              <div class="author-name">Anna Klein</div>
+              <div class="author-meta">Berlin, Germany</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-alt" id="contacto">
+    <div class="container">
+      <h2 class="section-title" data-i18n="contact.title">Contáctanos</h2>
+      <p class="section-subtitle" data-i18n="contact.subtitle">¿Preguntas? ¿Quieres organizar un tour privado? Escríbenos.</p>
+
+      <div class="contact-grid">
+        <a href="https://wa.me/56962193752" target="_blank" class="contact-card">
+          <div class="contact-icon">💬</div>
+          <h4>WhatsApp</h4>
+          <p>+56 9 6219 3752</p>
+        </a>
+        <a href="mailto:hola@bulnestours.cl" class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <h4>Email</h4>
+          <p>hola@bulnestours.cl</p>
+        </a>
+        <a href="https://instagram.com/bulnestours" target="_blank" class="contact-card">
+          <div class="contact-icon">📷</div>
+          <h4>Instagram</h4>
+          <p>@bulnestours</p>
+        </a>
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h4 data-i18n="contact.location.title">Punto de encuentro</h4>
+          <p data-i18n="contact.location.desc">Plaza de la Ciudadanía<br>Santiago Centro</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BULNES SECTION ============ -->
+  <section class="section bulnes" id="bulnes">
+    <div class="container">
+      <div class="bulnes-inner">
+        <div class="bulnes-portrait">
+          <img src="fotos/bulnes-busto.jpg" alt="Manuel Bulnes Prieto" />
+        </div>
+        <div class="bulnes-eyebrow" data-i18n="bulnes.eyebrow">El nombre detrás del tour</div>
+        <h2 data-i18n="bulnes.title">¿Quién fue Manuel Bulnes?</h2>
+        <div class="bulnes-years" data-i18n="bulnes.years">Manuel Bulnes Prieto · 1799 — 1866</div>
+
+        <div class="bulnes-prose">
+          <p data-i18n="bulnes.p1">Segundo Presidente de la República de Chile y una figura clave en la consolidación del Estado chileno. Héroe militar de la <span class="highlight">Batalla de Yungay</span>, durante su mandato (1841-1851) Chile vivió un periodo de estabilidad institucional que sentó las bases del país moderno.</p>
+          <p data-i18n="bulnes.p2">Pero hay una razón especial por la que nuestro tour lleva su nombre: en <span class="highlight">1845, fue Manuel Bulnes quien trasladó la sede del Gobierno a La Moneda</span>, convirtiendo ese antiguo edificio colonial en el corazón político de Chile. Sin esa decisión, el recorrido que hoy comienza frente a La Moneda no existiría como lo conocemos.</p>
+        </div>
+
+        <div class="bulnes-facts">
+          <div class="fact">
+            <div class="fact-year">1839</div>
+            <div class="fact-desc" data-i18n="bulnes.f1">Victoria en la Batalla de Yungay</div>
+          </div>
+          <div class="fact">
+            <div class="fact-year">1842</div>
+            <div class="fact-desc" data-i18n="bulnes.f2">Fundación de la Universidad de Chile</div>
+          </div>
+          <div class="fact">
+            <div class="fact-year">1845</div>
+            <div class="fact-desc" data-i18n="bulnes.f3">Traslado del Gobierno a La Moneda</div>
+          </div>
+          <div class="fact">
+            <div class="fact-year">1848</div>
+            <div class="fact-desc" data-i18n="bulnes.f4">Fundación de Punta Arenas y colonización del sur</div>
+          </div>
+        </div>
+
+        <div class="bulnes-quote" data-i18n="bulnes.quote">"Caminar el centro de Santiago es caminar su legado."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div style="font-family:'Times New Roman',Times,serif;font-size:1.8rem;font-weight:700;letter-spacing:0.08em;color:var(--color-white);margin-bottom:8px;">BULNES TOURS</div>
+      <p data-i18n="footer.tagline">Caminando la historia de Chile, paso a paso.</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="TripAdvisor">🗺️</a>
+      </div>
+      <p>© 2026 Bulnes Tours · <span data-i18n="footer.rights">Todos los derechos reservados</span></p>
+    </div>
+  </footer>
+
+  <!-- ============ WHATSAPP FLOAT ============ -->
+  <a href="https://wa.me/56962193752?text=Hola%20Bulnes%20Tours%2C%20quiero%20saber%20m%C3%A1s%20sobre%20el%20tour"
+     target="_blank"
+     rel="noopener"
+     class="whatsapp-float"
+     aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 0C7.16 0 0 7.16 0 16c0 2.82.74 5.56 2.14 7.98L0 32l8.24-2.16C10.58 31.26 13.24 32 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.2c-2.5 0-4.92-.68-7.04-1.96l-.5-.3-5.06 1.32 1.36-4.94-.32-.52A13.16 13.16 0 012.8 16C2.8 8.72 8.72 2.8 16 2.8S29.2 8.72 29.2 16 23.28 29.2 16 29.2zm7.42-9.84c-.4-.2-2.4-1.18-2.78-1.32-.36-.14-.64-.2-.9.2s-1.04 1.32-1.28 1.6c-.24.26-.46.3-.86.1-.4-.2-1.7-.62-3.22-1.98-1.2-1.06-2-2.38-2.24-2.78-.24-.4-.02-.62.18-.82.18-.18.4-.46.6-.7.2-.24.26-.4.4-.66.14-.26.06-.5-.04-.7-.1-.2-.9-2.16-1.24-2.96-.32-.78-.66-.66-.9-.68h-.78c-.26 0-.7.1-1.06.5-.36.4-1.4 1.36-1.4 3.32 0 1.96 1.42 3.86 1.62 4.12.2.26 2.82 4.32 6.86 6.04.96.42 1.7.66 2.28.84.96.3 1.84.26 2.52.16.76-.12 2.4-.98 2.74-1.92.34-.94.34-1.74.24-1.92-.1-.18-.36-.28-.76-.48z"/>
+    </svg>
+  </a>
+
+  <script>
+    /* ============ I18N ============ */
+    const translations = {
+      es: {
+        'nav.about': 'Nosotros',
+        'nav.tour': 'El Recorrido',
+        'nav.map': 'Mapa',
+        'nav.reviews': 'Reseñas',
+        'nav.bulnes': 'Bulnes',
+        'nav.contact': 'Contacto',
+        'nav.book': 'Reservar',
+        'hero.eyebrow': 'Walking Tour · Cada Sábado',
+        'hero.title': 'Descubre el corazón histórico de Santiago',
+        'hero.subtitle': 'Un recorrido a pie por los edificios y rincones que cuentan la historia de Chile. De La Moneda al Cerro Santa Lucía.',
+        'hero.duration': '3 horas',
+        'hero.stops': '7 paradas históricas',
+        'hero.bilingual': 'Español / English',
+        'hero.cta1': 'Reservar mi lugar',
+        'hero.cta2': 'Ver el recorrido',
+        'about.title': 'Pasión por contar Santiago',
+        'about.p1': 'Somos un grupo de chilenos apasionados por la historia, la arquitectura y las historias detrás de cada esquina de nuestra ciudad.',
+        'about.p2': 'Creemos que el centro de Santiago tiene un valor patrimonial enorme que muchas veces pasa desapercibido. Por eso creamos este tour: para mostrar de una manera entretenida y cercana cómo se construyó el Chile moderno.',
+        'about.f1.title': 'Grupos reducidos',
+        'about.f1.desc': 'Máximo 12 personas por tour para una experiencia cercana.',
+        'about.f2.title': 'Guías locales',
+        'about.f2.desc': 'Santiaguinos que conocen y aman su ciudad.',
+        'about.f3.title': 'Bilingüe',
+        'about.f3.desc': 'Tours en español e inglés para todo público.',
+        'about.f4.title': 'Historias reales',
+        'about.f4.desc': 'Datos curiosos que no encuentras en una guía turística.',
+        'stops.title': 'El Recorrido',
+        'stops.subtitle': '7 paradas que cuentan la historia política, económica, judicial y religiosa de Chile.',
+        'stops.s1.title': 'La Moneda',
+        'stops.s1.desc': 'El palacio presidencial. Donde antiguamente se acuñaban monedas para el Imperio Español y hoy late el poder ejecutivo de Chile.',
+        'stops.s2.title': 'Bolsa de Comercio · Calle Nueva York',
+        'stops.s2.desc': 'El "Wall Street" chileno. Arquitectura europea, la era del salitre y el reloj que recuerda que "time is money".',
+        'stops.s3.title': 'Corte Suprema',
+        'stops.s3.desc': 'El corazón judicial de Chile. Una estatua de la justicia única: con los ojos abiertos.',
+        'stops.s4.title': 'Catedral de Santiago',
+        'stops.s4.desc': 'El templo más importante del país. Siglos de historia religiosa y arquitectura colonial.',
+        'stops.s5.title': 'Plaza de Armas',
+        'stops.s5.desc': 'El kilómetro cero de Santiago. Punto de encuentro desde la fundación de la ciudad en 1541.',
+        'stops.s6.title': 'Paseo Phillips',
+        'stops.s6.desc': 'Una calle peatonal con encanto, ideal para descansar y disfrutar la atmósfera del centro.',
+        'stops.s7.title': 'Cerro Santa Lucía',
+        'stops.s7.desc': 'El cierre perfecto. Donde se fundó Santiago, con vista panorámica de la cordillera y la ciudad.',
+        'map.title': 'El Recorrido en el Mapa',
+        'map.subtitle': 'Las 7 paradas conectadas en un trazado de aproximadamente 3 km por el centro histórico.',
+        'legend.s1.title': 'La Moneda',
+        'legend.s1.desc': 'Palacio presidencial · Inicio del tour',
+        'legend.s2.title': 'Bolsa de Comercio',
+        'legend.s2.desc': 'Wall Street chileno · Calle Nueva York',
+        'legend.s3.title': 'Corte Suprema',
+        'legend.s3.desc': 'Plaza Montt-Varas · Sistema judicial',
+        'legend.s4.title': 'Catedral de Santiago',
+        'legend.s4.desc': 'Templo histórico colonial',
+        'legend.s5.title': 'Plaza de Armas',
+        'legend.s5.desc': 'Kilómetro cero de la ciudad',
+        'legend.s6.title': 'Paseo Phillips',
+        'legend.s6.desc': 'Calle peatonal con encanto',
+        'legend.s7.title': 'Cerro Santa Lucía',
+        'legend.s7.desc': 'Cierre del tour · Vista panorámica',
+        'signup.title': 'Reserva tu lugar',
+        'signup.subtitle': 'Hacemos un único tour por semana, todos los sábados. Cupos limitados.',
+        'signup.price.label': 'Precio por persona',
+        'signup.price.per': '≈ USD $27 · Incluye guía completa de 3 horas',
+        'signup.day': 'Sábados',
+        'signup.time': '10:00 hrs',
+        'signup.meet': 'Punto de encuentro: Plaza de la Ciudadanía (frente a La Moneda)',
+        'signup.duration': 'Duración: 3 horas aprox.',
+        'signup.group': 'Grupos de máx. 12 personas',
+        'form.firstName': 'Nombre',
+        'form.lastName': 'Apellido',
+        'form.email': 'Email',
+        'form.phone': 'Teléfono / WhatsApp',
+        'form.date': 'Sábado preferido',
+        'form.people': 'N° de personas',
+        'form.dateNote': 'Solo realizamos tours los sábados.',
+        'form.lang': 'Idioma del tour',
+        'form.message': 'Mensaje (opcional)',
+        'form.submit': 'Enviar inscripción',
+        'form.success': '¡Inscripción enviada! Te contactaremos pronto para confirmar.',
+        'reviews.title': 'Lo que dicen nuestros visitantes',
+        'reviews.subtitle': 'Experiencias reales de personas que recorrieron Santiago con nosotros.',
+        'reviews.r1.text': '"Una experiencia increíble. Aprendí más en 3 horas que en años viviendo en Santiago. El guía sabía muchísimo y las historias estaban llenas de datos curiosos."',
+        'reviews.r1.meta': 'Santiago, Chile',
+        'reviews.r2.text': '"Best walking tour we did in South America. Our guide brought the buildings to life with stories about the salitre era and Chilean independence. Highly recommend!"',
+        'reviews.r3.text': '"Lo recomiendo 100%. Vine de Argentina con amigos y fue lo mejor del viaje. Te llevan por lugares que solo nunca habríamos visitado. Excelente relación precio-calidad."',
+        'reviews.r3.meta': 'Buenos Aires, Argentina',
+        'reviews.r4.text': '"Perfect for international students! I just moved to Santiago for an exchange and this tour helped me understand the city\'s history and feel at home. Friendly guides."',
+        'contact.title': 'Contáctanos',
+        'contact.subtitle': '¿Preguntas? ¿Quieres organizar un tour privado? Escríbenos.',
+        'contact.location.title': 'Punto de encuentro',
+        'contact.location.desc': 'Plaza de la Ciudadanía<br>Santiago Centro',
+        'bulnes.eyebrow': 'El nombre detrás del tour',
+        'bulnes.title': '¿Quién fue Manuel Bulnes?',
+        'bulnes.years': 'Manuel Bulnes Prieto · 1799 — 1866',
+        'bulnes.p1': 'Segundo Presidente de la República de Chile y una figura clave en la consolidación del Estado chileno. Héroe militar de la <span class="highlight">Batalla de Yungay</span>, durante su mandato (1841-1851) Chile vivió un periodo de estabilidad institucional que sentó las bases del país moderno.',
+        'bulnes.p2': 'Pero hay una razón especial por la que nuestro tour lleva su nombre: en <span class="highlight">1845, fue Manuel Bulnes quien trasladó la sede del Gobierno a La Moneda</span>, convirtiendo ese antiguo edificio colonial en el corazón político de Chile. Sin esa decisión, el recorrido que hoy comienza frente a La Moneda no existiría como lo conocemos.',
+        'bulnes.f1': 'Victoria en la Batalla de Yungay',
+        'bulnes.f2': 'Fundación de la Universidad de Chile',
+        'bulnes.f3': 'Traslado del Gobierno a La Moneda',
+        'bulnes.f4': 'Fundación de Punta Arenas y colonización del sur',
+        'bulnes.quote': '"Caminar el centro de Santiago es caminar su legado."',
+        'footer.tagline': 'Caminando la historia de Chile, paso a paso.',
+        'footer.rights': 'Todos los derechos reservados'
+      },
+      en: {
+        'nav.about': 'About',
+        'nav.tour': 'The Tour',
+        'nav.map': 'Map',
+        'nav.reviews': 'Reviews',
+        'nav.bulnes': 'Bulnes',
+        'nav.contact': 'Contact',
+        'nav.book': 'Book now',
+        'hero.eyebrow': 'Walking Tour · Every Saturday',
+        'hero.title': 'Discover the historic heart of Santiago',
+        'hero.subtitle': 'A walking tour through the buildings and corners that tell the story of Chile. From La Moneda to Santa Lucía Hill.',
+        'hero.duration': '3 hours',
+        'hero.stops': '7 historic stops',
+        'hero.bilingual': 'Spanish / English',
+        'hero.cta1': 'Reserve my spot',
+        'hero.cta2': 'See the route',
+        'about.title': 'Passionate about telling Santiago',
+        'about.p1': 'We are a group of Chileans passionate about history, architecture, and the stories behind every corner of our city.',
+        'about.p2': 'We believe downtown Santiago holds enormous heritage value that often goes unnoticed. That\'s why we created this tour: to show in an entertaining, personal way how modern Chile was built.',
+        'about.f1.title': 'Small groups',
+        'about.f1.desc': 'Maximum 12 people per tour for a closer experience.',
+        'about.f2.title': 'Local guides',
+        'about.f2.desc': 'Santiaguinos who know and love their city.',
+        'about.f3.title': 'Bilingual',
+        'about.f3.desc': 'Tours in Spanish and English for all audiences.',
+        'about.f4.title': 'Real stories',
+        'about.f4.desc': 'Curious facts you won\'t find in a typical tourist guide.',
+        'stops.title': 'The Route',
+        'stops.subtitle': '7 stops that tell the political, economic, judicial and religious history of Chile.',
+        'stops.s1.title': 'La Moneda',
+        'stops.s1.desc': 'The presidential palace. Where coins were once minted for the Spanish Empire — today the beating heart of Chile\'s executive power.',
+        'stops.s2.title': 'Stock Exchange · Nueva York Street',
+        'stops.s2.desc': 'The Chilean "Wall Street". European architecture, the saltpeter era and the clock that reminds us "time is money".',
+        'stops.s3.title': 'Supreme Court',
+        'stops.s3.desc': 'The judicial heart of Chile. A unique justice statue — with her eyes wide open.',
+        'stops.s4.title': 'Santiago Cathedral',
+        'stops.s4.desc': 'The country\'s most important temple. Centuries of religious history and colonial architecture.',
+        'stops.s5.title': 'Plaza de Armas',
+        'stops.s5.desc': 'Santiago\'s kilometer zero. A gathering point since the city\'s founding in 1541.',
+        'stops.s6.title': 'Paseo Phillips',
+        'stops.s6.desc': 'A charming pedestrian street, perfect to rest and enjoy the atmosphere of downtown.',
+        'stops.s7.title': 'Santa Lucía Hill',
+        'stops.s7.desc': 'The perfect closing. Where Santiago was founded, with panoramic views of the Andes and the city.',
+        'map.title': 'The Route on the Map',
+        'map.subtitle': 'The 7 stops connected in a ~3 km trail through the historic downtown.',
+        'legend.s1.title': 'La Moneda',
+        'legend.s1.desc': 'Presidential palace · Tour start',
+        'legend.s2.title': 'Stock Exchange',
+        'legend.s2.desc': 'Chilean Wall Street · Nueva York Street',
+        'legend.s3.title': 'Supreme Court',
+        'legend.s3.desc': 'Plaza Montt-Varas · Judicial system',
+        'legend.s4.title': 'Santiago Cathedral',
+        'legend.s4.desc': 'Historic colonial temple',
+        'legend.s5.title': 'Plaza de Armas',
+        'legend.s5.desc': 'Kilometer zero of the city',
+        'legend.s6.title': 'Paseo Phillips',
+        'legend.s6.desc': 'Charming pedestrian street',
+        'legend.s7.title': 'Santa Lucía Hill',
+        'legend.s7.desc': 'Tour finale · Panoramic view',
+        'signup.title': 'Reserve your spot',
+        'signup.subtitle': 'We run one tour per week, every Saturday. Limited spots.',
+        'signup.price.label': 'Price per person',
+        'signup.price.per': '≈ USD $27 · Includes full 3-hour guided tour',
+        'signup.day': 'Saturdays',
+        'signup.time': '10:00 AM',
+        'signup.meet': 'Meeting point: Plaza de la Ciudadanía (in front of La Moneda)',
+        'signup.duration': 'Duration: 3 hours approx.',
+        'signup.group': 'Groups of max. 12 people',
+        'form.firstName': 'First name',
+        'form.lastName': 'Last name',
+        'form.email': 'Email',
+        'form.phone': 'Phone / WhatsApp',
+        'form.date': 'Preferred Saturday',
+        'form.people': 'Number of people',
+        'form.dateNote': 'We only run tours on Saturdays.',
+        'form.lang': 'Tour language',
+        'form.message': 'Message (optional)',
+        'form.submit': 'Send booking',
+        'form.success': 'Booking sent! We\'ll contact you soon to confirm.',
+        'reviews.title': 'What our visitors say',
+        'reviews.subtitle': 'Real experiences from people who walked Santiago with us.',
+        'reviews.r1.text': '"An incredible experience. I learned more in 3 hours than in years living in Santiago. The guide knew so much and the stories were full of curious facts."',
+        'reviews.r1.meta': 'Santiago, Chile',
+        'reviews.r2.text': '"Best walking tour we did in South America. Our guide brought the buildings to life with stories about the salitre era and Chilean independence. Highly recommend!"',
+        'reviews.r3.text': '"100% recommend. Came from Argentina with friends and it was the best part of the trip. They take you to places we never would have visited. Great value."',
+        'reviews.r3.meta': 'Buenos Aires, Argentina',
+        'reviews.r4.text': '"Perfect for international students! I just moved to Santiago for an exchange and this tour helped me understand the city\'s history and feel at home. Friendly guides."',
+        'contact.title': 'Contact us',
+        'contact.subtitle': 'Questions? Want to organize a private tour? Write us.',
+        'contact.location.title': 'Meeting point',
+        'contact.location.desc': 'Plaza de la Ciudadanía<br>Downtown Santiago',
+        'bulnes.eyebrow': 'The name behind the tour',
+        'bulnes.title': 'Who was Manuel Bulnes?',
+        'bulnes.years': 'Manuel Bulnes Prieto · 1799 — 1866',
+        'bulnes.p1': 'The second President of the Republic of Chile and a key figure in the consolidation of the Chilean state. A military hero of the <span class="highlight">Battle of Yungay</span>, his decade in office (1841-1851) brought the institutional stability that laid the foundations of modern Chile.',
+        'bulnes.p2': 'But there\'s a particular reason our tour bears his name: in <span class="highlight">1845, it was Manuel Bulnes who moved the seat of government into La Moneda</span>, transforming that old colonial building into the political heart of Chile. Without that decision, the route that today starts in front of La Moneda wouldn\'t exist as we know it.',
+        'bulnes.f1': 'Victory at the Battle of Yungay',
+        'bulnes.f2': 'Founding of the University of Chile',
+        'bulnes.f3': 'Government moves into La Moneda',
+        'bulnes.f4': 'Founding of Punta Arenas, southern colonization',
+        'bulnes.quote': '"To walk downtown Santiago is to walk through his legacy."',
+        'footer.tagline': 'Walking the history of Chile, step by step.',
+        'footer.rights': 'All rights reserved'
+      }
+    };
+
+    let currentLang = 'es';
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+      document.querySelectorAll('.lang-toggle button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+      try { localStorage.setItem('bulnesLang', lang); } catch(e) {}
+    }
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+    try {
+      const saved = localStorage.getItem('bulnesLang');
+      if (saved && saved !== 'es') setLang(saved);
+    } catch(e) {}
+
+    /* ============ MOBILE MENU ============ */
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    /* Mapa: ahora es estático (SVG ilustrado), no necesita JS */
+
+    /* ============ FORM ============ */
+    // Restrict date picker to Saturdays only
+    const dateInput = document.getElementById('date');
+    const today = new Date();
+    today.setDate(today.getDate() + 1);
+    dateInput.min = today.toISOString().split('T')[0];
+
+    dateInput.addEventListener('change', (e) => {
+      const d = new Date(e.target.value + 'T12:00:00');
+      const note = document.getElementById('dateNote');
+      if (d.getDay() !== 6) {
+        note.style.color = '#4A90C2';
+        note.textContent = currentLang === 'es'
+          ? '⚠️ Por favor selecciona un sábado.'
+          : '⚠️ Please select a Saturday.';
+        e.target.setCustomValidity(currentLang === 'es' ? 'Debe ser un sábado' : 'Must be a Saturday');
+      } else {
+        note.style.color = '';
+        note.textContent = translations[currentLang]['form.dateNote'];
+        e.target.setCustomValidity('');
+      }
+    });
+
+    /* ============ FORM SUBMISSION ============
+     * Para activar el envío directo (sin abrir cliente de mail), reemplaza
+     * FORMSPREE_ID con tu ID de https://formspree.io (gratis, 50 envíos/mes).
+     * Si lo dejas vacío, el form abre el cliente de mail (fallback).
+     * Alternativa sin signup: usa "https://formsubmit.co/tu-email@gmail.com"
+     */
+    const FORMSPREE_ENDPOINT = ''; // ej: 'https://formspree.io/f/abcd1234'
+    const CONTACT_EMAIL = 'hola@bulnestours.cl';
+
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form));
+
+      // Validate Saturday
+      const d = new Date(data.date + 'T12:00:00');
+      if (d.getDay() !== 6) {
+        alert(currentLang === 'es' ? 'Por favor selecciona un sábado.' : 'Please select a Saturday.');
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentLang === 'es' ? 'Enviando...' : 'Sending...';
+
+      // Try Formspree first if configured
+      if (FORMSPREE_ENDPOINT) {
+        try {
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          if (res.ok) {
+            document.getElementById('formSuccess').classList.add('show');
+            form.reset();
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 6000);
+            return;
+          }
+        } catch (err) { /* fall through to mailto */ }
+      }
+
+      // Fallback: open mail client with pre-filled data
+      const subject = encodeURIComponent(
+        currentLang === 'es'
+          ? `Nueva reserva tour - ${data.firstName} ${data.lastName}`
+          : `New tour booking - ${data.firstName} ${data.lastName}`
+      );
+      const body = encodeURIComponent(
+        `Nombre: ${data.firstName} ${data.lastName}\n` +
+        `Email: ${data.email}\n` +
+        `Teléfono: ${data.phone || '-'}\n` +
+        `Fecha: ${data.date}\n` +
+        `Personas: ${data.people}\n` +
+        `Idioma: ${data.lang}\n` +
+        `Mensaje: ${data.message || '-'}`
+      );
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+      document.getElementById('formSuccess').classList.add('show');
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+      setTimeout(() => {
+        document.getElementById('formSuccess').classList.remove('show');
+        form.reset();
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

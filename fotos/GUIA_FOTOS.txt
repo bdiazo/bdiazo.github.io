@@ -1,0 +1,64 @@
+GUÍA DE FOTOS — Bulnes Tours
+=============================
+
+Guarda cada foto del chat en esta carpeta con el nombre exacto indicado abajo.
+Si una foto no calza, la web muestra un placeholder elegante.
+
+REQUERIDAS PARA LAS PARADAS DEL TOUR:
+--------------------------------------
+
+02-bolsa-comercio.jpg   →  Foto 1 del chat (vista icónica de la Bolsa de Comercio
+                            con la cúpula y reloj desde la calle)
+                            Alternativa: Foto 10 (close-up de la cúpula)
+
+03-corte-suprema.jpg    →  Foto 6 del chat (Tribunales de Justicia con el
+                            monumento a Montt y Varas y bandera chilena)
+
+04-catedral.jpg         →  Foto 8 del chat (Catedral con dos torres y gente
+                            en primer plano — la más atmosférica)
+                            Alternativa: Foto 9 (vista lateral)
+
+05-plaza-armas.jpg      →  Foto 5 del chat (Catedral con palmera, día soleado,
+                            ambiente abierto de plaza)
+
+PARA EL HERO Y NOSOTROS:
+-------------------------
+
+hero.jpg                →  Foto 1 del chat (Bolsa de Comercio) — quedará con
+                            overlay de color cálido encima
+                            Alternativa: Foto 6 (Corte Suprema con bandera)
+
+nosotros.jpg            →  Foto 11 del chat (ustedes dos en Calle Nueva York)
+                            — perfecto si son los fundadores del tour
+
+PARA LA SECCIÓN MANUEL BULNES:
+-------------------------------
+
+bulnes-busto.jpg        →  Foto 12 del chat (busto de bronce de Manuel Bulnes
+                            en el Museo Histórico Militar — espectacular)
+
+OPCIONALES (si quieres usarlas después):
+-----------------------------------------
+
+Las fotos 2, 3, 4, 7 del chat son extra. Algunas ideas:
+  - Foto 4 o 7: agregarlas a la galería de Calle Nueva York
+  - Foto 3: ambiente de gente caminando por el centro
+  - Foto 2: posible para una sección "Después del tour" / recomendaciones
+
+PARADAS SIN FOTO:
+------------------
+Stop 1 (La Moneda), Stop 6 (Paseo Phillips) y Stop 7 (Cerro Santa Lucía)
+muestran un placeholder con el nombre del lugar. Cuando saquen las fotos
+en el tour de prueba, guárdalas como:
+
+  01-la-moneda.jpg
+  06-paseo-phillips.jpg
+  07-cerro-santa-lucia.jpg
+
+Y avísame para que actualice el HTML.
+
+FORMATO RECOMENDADO:
+---------------------
+- Tamaño: 1200x800 px aprox (no es necesario reducir, las del iPhone funcionan bien)
+- Formato JPG (no HEIC — convierte primero si vienen del iPhone)
+- Peso ideal: <500 KB por foto para que cargue rápido
